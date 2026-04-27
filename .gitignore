@@ -20,3 +20,9 @@ Thumbs.db
 # Editor
 .vscode/
 *.swp
+
+# Zip files
+*.zip
+
+# Claude AI config
+.claude/

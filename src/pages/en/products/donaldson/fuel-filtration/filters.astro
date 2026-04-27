@@ -1,0 +1,48 @@
+---
+import BaseLayout from '../../../../../layouts/BaseLayout.astro';
+import PNSearch from '../../../../../components/PNSearch.astro';
+const specs = [
+  { label: "Types", value: "Water/fuel separator, fine filter, primary" },
+  { label: "Filtration fineness", value: "2 – 30 microns depending on reference" },
+  { label: "Compatible systems", value: "Common Rail, direct injection, injection pump" },
+  { label: "Applications", value: "Heavy trucks, construction equipment, generators" },
+  { label: "Brands covered", value: "MAN, Scania, Volvo, CAT, Komatsu, Renault Trucks…" },
+];
+const applications = ['Common Rail systems', 'Long-haul heavy trucks', 'Construction equipment', 'Diesel generators', 'Industrial engines', 'Light commercial vehicles'];
+---
+<BaseLayout title="Donaldson Fuel Filters – Water/Diesel Separators | Core Spares Morocco" description="Donaldson fuel filters and water/diesel separators for Common Rail systems. Injector protection. Official distributor in Morocco." lang="en">
+  <section class="bg-navy text-white py-14 border-t-4 border-brand-orange">
+    <div class="container-site">
+      <nav class="text-sm text-blue-300 mb-4" aria-label="Breadcrumb">
+        <a href="/en/" class="hover:text-white transition-colors">Home</a><span class="mx-2 text-blue-500">/</span>
+        <a href="/en/products" class="hover:text-white transition-colors">Products</a><span class="mx-2 text-blue-500">/</span>
+        <a href="/en/products/donaldson" class="hover:text-white transition-colors">Donaldson</a><span class="mx-2 text-blue-500">/</span>
+        <a href="/en/products/donaldson/fuel-filtration" class="hover:text-white transition-colors">Fuel Filtration</a><span class="mx-2 text-blue-500">/</span>
+        <span class="text-white">Filters</span>
+      </nav>
+      <h1 class="text-3xl md:text-4xl font-bold tracking-tight mb-3">Donaldson Fuel Filters</h1>
+      <p class="text-blue-200 max-w-2xl text-lg">Water/fuel separators and fine filters for high-pressure Common Rail injection systems.</p>
+    </div>
+  </section>
+  <PNSearch lang="en" />
+  <section class="section-padding bg-white">
+    <div class="container-site">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+        <div>
+          <h2 class="text-2xl font-bold text-navy mb-4">Common Rail injector protection</h2>
+          <div class="space-y-4 text-gray-body">
+            <p>Common Rail injection systems operate at pressures exceeding 2,000 bar. Injectors have tolerances below 1 micron — even a trace of water or a particle of a few microns causes a costly failure.</p>
+            <p>The quality of fuel available in Morocco requires two-stage filtration: water separator pre-filter + fine filter. Donaldson covers both protection levels.</p>
+          </div>
+          <div class="mt-8"><h3 class="text-navy font-bold text-base mb-4">Typical applications</h3><div class="flex flex-wrap gap-2">{applications.map(app => <span class="inline-flex items-center text-xs font-medium bg-navy/5 text-navy px-3 py-1.5 rounded-full border border-navy/10">{app}</span>)}</div></div>
+          <div class="mt-8 flex flex-wrap gap-4"><a href="/en/devis" class="btn-primary">Request a quote</a><a href="/en/contact" class="btn-secondary">Contact us</a></div>
+        </div>
+        <div class="bg-gray-light rounded-xl p-6 border border-gray-200">
+          <h3 class="font-semibold text-navy mb-4 text-lg">Technical specifications</h3>
+          <dl class="space-y-3">{specs.map(({ label, value }) => (<div class="flex flex-col sm:flex-row sm:gap-4 border-b border-gray-200 pb-3 last:border-0 last:pb-0"><dt class="text-sm font-medium text-gray-mid sm:w-44 shrink-0">{label}</dt><dd class="text-sm text-gray-body font-semibold">{value}</dd></div>))}</dl>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="bg-brand-orange py-14"><div class="container-site text-center"><h2 class="text-2xl font-bold text-white mb-3">Request a quote for fuel filters</h2><p class="text-orange-100 mb-6 max-w-xl mx-auto text-sm">Provide the brand, model and OEM reference — response within 24 business hours.</p><a href="/en/devis" class="inline-flex items-center gap-2 bg-white text-brand-orange px-8 py-3 rounded-lg font-bold hover:bg-orange-50 transition-colors">Request a quote</a></div></section>
+</BaseLayout>

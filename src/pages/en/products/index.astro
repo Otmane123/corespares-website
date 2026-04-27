@@ -1,0 +1,61 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Products – Filtration Solutions | Core Spares Morocco"
+  description="Discover our range of Donaldson filtration solutions for heavy trucks and industrial machinery in Morocco. Air, oil, fuel, cabin and hydraulic filters."
+  lang="en"
+>
+  <section class="bg-navy text-white py-14 border-t-4 border-brand-orange">
+    <div class="container-site">
+      <nav class="text-sm text-blue-300 mb-4" aria-label="Breadcrumb">
+        <a href="/en/" class="hover:text-white transition-colors">Home</a>
+        <span class="mx-2 text-blue-500">/</span>
+        <span class="text-white">Products</span>
+      </nav>
+      <h1 class="text-3xl md:text-4xl font-bold tracking-tight mb-3">Products</h1>
+      <p class="text-blue-200 max-w-2xl text-lg">
+        Select a brand to access the full range of available filtration families.
+      </p>
+    </div>
+  </section>
+
+  <section class="section-padding bg-white">
+    <div class="container-site">
+      <p class="text-brand-orange font-semibold text-sm uppercase tracking-widest mb-8">Our partner brands</p>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 max-w-3xl">
+        <a
+          href="/en/products/donaldson"
+          class="group card p-8 flex flex-col items-center text-center hover:border-brand-orange transition-all duration-200"
+        >
+          <div class="w-16 h-16 rounded-xl bg-navy flex items-center justify-center text-brand-orange mb-5 group-hover:bg-brand-orange group-hover:text-white transition-colors duration-200">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-9 h-9" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+            </svg>
+          </div>
+          <h2 class="text-navy font-bold text-xl mb-2 group-hover:text-brand-orange transition-colors">Donaldson</h2>
+          <p class="text-gray-body text-sm leading-relaxed mb-4">
+            World leader in industrial filtration. 5 product families, thousands of OEM references.
+          </p>
+          <span class="inline-flex items-center gap-1 text-brand-orange text-sm font-semibold">
+            View products
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 transition-transform group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+          </span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-brand-orange py-14">
+    <div class="container-site text-center">
+      <h2 class="text-2xl md:text-3xl font-bold text-white mb-4">Can't find your reference?</h2>
+      <p class="text-orange-100 mb-8 max-w-xl mx-auto">
+        Our team identifies the exact reference for your equipment — send us the brand, model and serial number.
+      </p>
+      <a href="/en/devis" class="inline-flex items-center gap-2 bg-white text-brand-orange px-8 py-3 rounded-lg font-bold hover:bg-orange-50 transition-colors">
+        Request a quote
+      </a>
+    </div>
+  </section>
+</BaseLayout>

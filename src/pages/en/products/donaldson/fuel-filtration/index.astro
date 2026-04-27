@@ -1,0 +1,45 @@
+---
+import BaseLayout from '../../../../../layouts/BaseLayout.astro';
+import PNSearch from '../../../../../components/PNSearch.astro';
+const types = [
+  { label: 'Filters', description: 'Water/fuel separators, fine filters and primary filters for Common Rail systems.', href: '/en/products/donaldson/fuel-filtration/filters', available: true },
+  { label: 'Housings', description: 'Filter heads and housings for diesel fuel circuits.', href: null, available: false },
+  { label: 'Accessories', description: 'Seals, water level sensors and mounting kits.', href: null, available: false },
+];
+---
+<BaseLayout title="Donaldson Fuel Filtration – Product Types | Core Spares Morocco" description="Fuel filters, housings and accessories for Common Rail systems. Water/diesel separators. Official Donaldson distributor in Morocco." lang="en">
+  <section class="bg-navy text-white py-14 border-t-4 border-brand-orange">
+    <div class="container-site">
+      <nav class="text-sm text-blue-300 mb-4" aria-label="Breadcrumb">
+        <a href="/en/" class="hover:text-white transition-colors">Home</a><span class="mx-2 text-blue-500">/</span>
+        <a href="/en/products" class="hover:text-white transition-colors">Products</a><span class="mx-2 text-blue-500">/</span>
+        <a href="/en/products/donaldson" class="hover:text-white transition-colors">Donaldson</a><span class="mx-2 text-blue-500">/</span>
+        <span class="text-white">Fuel Filtration</span>
+      </nav>
+      <h1 class="text-3xl md:text-4xl font-bold tracking-tight mb-3">Fuel Filtration</h1>
+      <p class="text-blue-200 max-w-2xl text-lg">Water/fuel separators and fine filters for high-pressure Common Rail injection systems.</p>
+    </div>
+  </section>
+  <PNSearch lang="en" />
+  <section class="section-padding bg-white">
+    <div class="container-site">
+      <p class="text-brand-orange font-semibold text-sm uppercase tracking-widest mb-8">Product types</p>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 max-w-3xl">
+        {types.map(({ label, description, href, available }) => (
+          available && href ? (
+            <a href={href} class="group card p-6 flex flex-col hover:border-brand-orange transition-all duration-200">
+              <h2 class="text-navy font-bold text-lg mb-2 group-hover:text-brand-orange transition-colors">{label}</h2>
+              <p class="text-gray-body text-sm leading-relaxed flex-1">{description}</p>
+              <span class="mt-4 inline-flex items-center gap-1 text-brand-orange text-sm font-semibold">View references <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 transition-transform group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg></span>
+            </a>
+          ) : (
+            <div class="card p-6 flex flex-col opacity-60 cursor-not-allowed">
+              <div class="flex items-center justify-between mb-2"><h2 class="text-navy font-bold text-lg">{label}</h2><span class="text-xs bg-gray-200 text-gray-mid font-semibold px-2 py-1 rounded-full uppercase tracking-wide">Soon</span></div>
+              <p class="text-gray-body text-sm leading-relaxed flex-1">{description}</p>
+            </div>
+          )
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

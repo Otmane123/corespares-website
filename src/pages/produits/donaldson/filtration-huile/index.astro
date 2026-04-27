@@ -1,0 +1,78 @@
+---
+import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import PNSearch from '../../../../components/PNSearch.astro';
+
+const types = [
+  {
+    label: 'Filtres',
+    description: 'Filtres spin-on et cartouche pour moteurs, boîtes de vitesse et ponts.',
+    href: '/produits/donaldson/filtration-huile/filtres',
+    available: true,
+  },
+  {
+    label: 'Boîtiers',
+    description: 'Têtes de filtre et boîtiers de filtration huile moteur.',
+    href: null,
+    available: false,
+  },
+  {
+    label: 'Accessoires',
+    description: 'Joints, adaptateurs et kits de remplacement pour circuits de lubrification.',
+    href: null,
+    available: false,
+  },
+];
+---
+
+<BaseLayout
+  title="Filtration huile Donaldson – Types de produits | Core Spares Maroc"
+  description="Filtres à huile, boîtiers et accessoires Donaldson pour moteurs, boîtes de vitesse et ponts. Distributeur officiel au Maroc."
+>
+  <section class="bg-navy text-white py-14 border-t-4 border-brand-orange">
+    <div class="container-site">
+      <nav class="text-sm text-blue-300 mb-4" aria-label="Fil d'Ariane">
+        <a href="/" class="hover:text-white transition-colors">Accueil</a>
+        <span class="mx-2 text-blue-500">/</span>
+        <a href="/produits" class="hover:text-white transition-colors">Produits</a>
+        <span class="mx-2 text-blue-500">/</span>
+        <a href="/produits/donaldson" class="hover:text-white transition-colors">Donaldson</a>
+        <span class="mx-2 text-blue-500">/</span>
+        <span class="text-white">Filtration huile</span>
+      </nav>
+      <h1 class="text-3xl md:text-4xl font-bold tracking-tight mb-3">Filtration huile</h1>
+      <p class="text-blue-200 max-w-2xl text-lg">
+        Filtres à huile Donaldson spin-on et cartouche pour moteurs thermiques, boîtes de vitesse et ponts moteurs.
+      </p>
+    </div>
+  </section>
+
+  <PNSearch lang="fr" />
+
+  <section class="section-padding bg-white">
+    <div class="container-site">
+      <p class="text-brand-orange font-semibold text-sm uppercase tracking-widest mb-8">Types de produits</p>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 max-w-3xl">
+        {types.map(({ label, description, href, available }) => (
+          available && href ? (
+            <a href={href} class="group card p-6 flex flex-col hover:border-brand-orange transition-all duration-200">
+              <h2 class="text-navy font-bold text-lg mb-2 group-hover:text-brand-orange transition-colors">{label}</h2>
+              <p class="text-gray-body text-sm leading-relaxed flex-1">{description}</p>
+              <span class="mt-4 inline-flex items-center gap-1 text-brand-orange text-sm font-semibold">
+                Voir les références
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 transition-transform group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+              </span>
+            </a>
+          ) : (
+            <div class="card p-6 flex flex-col opacity-60 cursor-not-allowed">
+              <div class="flex items-center justify-between mb-2">
+                <h2 class="text-navy font-bold text-lg">{label}</h2>
+                <span class="text-xs bg-gray-200 text-gray-mid font-semibold px-2 py-1 rounded-full uppercase tracking-wide">Bientôt</span>
+              </div>
+              <p class="text-gray-body text-sm leading-relaxed flex-1">{description}</p>
+            </div>
+          )
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

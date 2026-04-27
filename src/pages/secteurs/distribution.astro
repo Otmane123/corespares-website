@@ -1,0 +1,50 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+<BaseLayout
+  title="Partenaires Distribution – Programme revendeurs | Core Spares Maroc"
+  description="Programme partenaire Core Spares pour distributeurs et revendeurs de filtres Donaldson au Maroc. Conditions préférentielles et support technique."
+>
+  <section class="relative bg-navy text-white py-14 border-t-4 border-brand-orange overflow-hidden">
+    <img
+      src="/images/photos/sector-distribution.jpg"
+      alt="Distribution - Warehouse"
+      class="absolute inset-0 w-full h-full object-cover"
+      width="1920"
+      height="600"
+      loading="eager"
+    />
+    <div class="absolute inset-0 bg-black/60" aria-hidden="true"></div>
+    <div class="container-site relative">
+      <nav class="text-sm text-blue-300 mb-4" aria-label="Fil d'Ariane">
+        <a href="/" class="hover:text-white transition-colors">Accueil</a>
+        <span class="mx-2 text-blue-500">/</span>
+        <a href="/secteurs" class="hover:text-white transition-colors">Secteurs</a>
+        <span class="mx-2 text-blue-500">/</span>
+        <span class="text-white">Distribution</span>
+      </nav>
+      <h1 class="text-3xl md:text-4xl font-bold tracking-tight mb-3">Distribution</h1>
+      <p class="text-blue-200 max-w-2xl text-lg">
+        Programme partenaire pour grossistes, revendeurs et points de vente spécialisés en pièces de rechange au Maroc.
+      </p>
+    </div>
+  </section>
+
+  <section class="section-padding bg-white">
+    <div class="container-site max-w-3xl">
+      <h2 class="text-2xl font-bold text-navy mb-6">Devenez revendeur Donaldson via Core Spares</h2>
+      <div class="prose prose-lg text-gray-body space-y-4">
+        <p>
+          Core Spares propose un programme de distribution qui permet aux grossistes et revendeurs locaux d'accéder à la gamme Donaldson avec des conditions préférentielles : remises sur volume, délais de paiement, support technique et documentation.
+        </p>
+        <p>
+          En tant que distributeur officiel Donaldson au Maroc, nous garantissons l'authenticité de chaque pièce et assurons un suivi qualité rigoureux.
+        </p>
+      </div>
+      <div class="mt-10 flex flex-wrap gap-4">
+        <a href="/distributeurs" class="btn-primary">Devenir partenaire</a>
+        <a href="/contact" class="btn-secondary">Nous contacter</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

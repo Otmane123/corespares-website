@@ -1,0 +1,1 @@
+import"./hoisted.ChZ2tqqv.js";const o=document.getElementById("pn-search-form");o?.addEventListener("submit",n=>{n.preventDefault();const e=document.getElementById("pn-input")?.value.trim();if(!e)return;const t=`https://shop.donaldson.com/store/en-ma/search?searchTerm=${encodeURIComponent(e)}`;window.open(t,"_blank","noopener,noreferrer")});

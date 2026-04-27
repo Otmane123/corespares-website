@@ -1,0 +1,100 @@
+---
+import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import PNSearch from '../../../../components/PNSearch.astro';
+
+const specs = [
+  { label: "Types", value: "Haute pression, retour réservoir, aspiration" },
+  { label: "Pression max", value: "Jusqu'à 420 bar (haute pression)" },
+  { label: "Classe ISO cible", value: "ISO 4406 classe 16/14/11 ou inférieure" },
+  { label: "Médias filtrants", value: "Synthétique haute efficacité, fibre de verre" },
+  { label: "Applications", value: "Engins BTP, machines industrielles, presses, convoyeurs" },
+];
+
+const applications = [
+  'Excavateurs & pelleteuses', 'Chariots élévateurs', 'Presses hydrauliques',
+  'Machines-outils', 'Systèmes de levage', 'Installations de forage',
+];
+---
+
+<BaseLayout
+  title="Filtres hydrauliques Donaldson – Haute pression & retour | Core Spares Maroc"
+  description="Filtres hydrauliques Donaldson haute pression (420 bar) et retour réservoir pour circuits hydrauliques industriels et engins BTP au Maroc."
+>
+  <section class="bg-navy text-white py-14 border-t-4 border-brand-orange">
+    <div class="container-site">
+      <nav class="text-sm text-blue-300 mb-4" aria-label="Fil d'Ariane">
+        <a href="/" class="hover:text-white transition-colors">Accueil</a>
+        <span class="mx-2 text-blue-500">/</span>
+        <a href="/produits" class="hover:text-white transition-colors">Produits</a>
+        <span class="mx-2 text-blue-500">/</span>
+        <a href="/produits/donaldson" class="hover:text-white transition-colors">Donaldson</a>
+        <span class="mx-2 text-blue-500">/</span>
+        <a href="/produits/donaldson/filtration-hydraulique" class="hover:text-white transition-colors">Filtration hydraulique</a>
+        <span class="mx-2 text-blue-500">/</span>
+        <span class="text-white">Filtres</span>
+      </nav>
+      <h1 class="text-3xl md:text-4xl font-bold tracking-tight mb-3">Filtres hydrauliques Donaldson</h1>
+      <p class="text-blue-200 max-w-2xl text-lg">
+        Filtration haute pression et retour réservoir pour circuits hydrauliques d'engins de chantier et machines industrielles.
+      </p>
+    </div>
+  </section>
+
+  <PNSearch lang="fr" />
+
+  <section class="section-padding bg-white">
+    <div class="container-site">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+        <div>
+          <h2 class="text-2xl font-bold text-navy mb-4">Maintenir la propreté du circuit hydraulique</h2>
+          <div class="space-y-4 text-gray-body">
+            <p>Un circuit hydraulique contaminé provoque l'usure des pompes, des distributeurs et des vérins. Le taux de contamination cible (ISO 4406) dépend de la sensibilité des composants : les servo-valves exigent une classe 16/14/11 ou inférieure.</p>
+            <p>Donaldson propose des éléments filtrants haute pression (jusqu'à 420 bar) et des filtres de retour basse pression pour les deux niveaux de filtration nécessaires sur chaque installation.</p>
+          </div>
+          <div class="mt-8">
+            <h3 class="text-navy font-bold text-base mb-4">Applications typiques</h3>
+            <div class="flex flex-wrap gap-2">
+              {applications.map(app => (
+                <span class="inline-flex items-center text-xs font-medium bg-navy/5 text-navy px-3 py-1.5 rounded-full border border-navy/10">{app}</span>
+              ))}
+            </div>
+          </div>
+          <div class="mt-8 flex flex-wrap gap-4">
+            <a href="/devis" class="btn-primary">Demander un devis</a>
+            <a href="/contact" class="btn-secondary">Nous contacter</a>
+          </div>
+        </div>
+        <div class="flex flex-col gap-6">
+          <div class="rounded-xl overflow-hidden bg-gray-light border border-gray-200">
+            <img
+              src="/images/photos/filter-hydraulic.jpg"
+              alt="Hydraulic filter - Donaldson"
+              class="w-full h-72 object-contain bg-white p-4"
+              width="500"
+              height="400"
+              loading="lazy"
+            />
+          </div>
+          <div class="bg-gray-light rounded-xl p-6 border border-gray-200">
+            <h3 class="font-semibold text-navy mb-4 text-lg">Caractéristiques techniques</h3>
+          <dl class="space-y-3">
+            {specs.map(({ label, value }) => (
+              <div class="flex flex-col sm:flex-row sm:gap-4 border-b border-gray-200 pb-3 last:border-0 last:pb-0">
+                <dt class="text-sm font-medium text-gray-mid sm:w-44 shrink-0">{label}</dt>
+                <dd class="text-sm text-gray-body font-semibold">{value}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-brand-orange py-14">
+    <div class="container-site text-center">
+      <h2 class="text-2xl font-bold text-white mb-3">Demander un devis filtres hydrauliques</h2>
+      <p class="text-orange-100 mb-6 max-w-xl mx-auto text-sm">Indiquez la marque, le modèle et la référence OEM — réponse sous 24h ouvrées.</p>
+      <a href="/devis" class="inline-flex items-center gap-2 bg-white text-brand-orange px-8 py-3 rounded-lg font-bold hover:bg-orange-50 transition-colors">Demander un devis</a>
+    </div>
+  </section>
+</BaseLayout>

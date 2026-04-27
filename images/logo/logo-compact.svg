@@ -1,0 +1,33 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<!-- CORE SPARES SARL · Compact Horizontal · Dark (Icon + Name, no tagline) -->
+<svg width="460" height="95" viewBox="0 0 460 95" xmlns="http://www.w3.org/2000/svg">
+
+  <rect width="460" height="95" fill="#F5F5F5"/>
+
+  <!-- Icon scaled to r≈40, center (48,47) · transform: translate(48,47) scale(0.695) translate(-70,-70) -->
+  <g transform="translate(48,47) scale(0.695) translate(-70,-70)">
+    <polygon points="124.3,92.1 93.2,123.2 46.8,123.2 15.7,92.1 15.7,47.9 46.8,16.8 93.2,16.8 124.3,47.9"
+             fill="#1A3A5C"/>
+    <path d="M 62.6,51.9 L 66.2,41.9 L 73.8,41.9 L 77.4,51.9
+             L 87.1,47.2 L 93.0,53.1 L 88.2,62.8
+             L 98.2,66.4 L 98.2,73.6 L 88.2,77.2
+             L 93.0,86.9 L 87.1,92.8 L 77.4,88.1
+             L 73.8,98.1 L 66.2,98.1 L 62.6,88.1
+             L 52.9,92.8 L 47.0,86.9 L 51.8,77.2
+             L 41.8,73.6 L 41.8,66.4 L 51.8,62.8
+             L 47.0,53.1 L 52.9,47.2 Z"
+          fill="#E87722"/>
+    <circle cx="70" cy="70" r="9.5" fill="#1A3A5C"/>
+  </g>
+
+  <!-- Wordmark -->
+  <text x="100" y="38"
+        font-family="'Montserrat','Arial Black',Arial,sans-serif"
+        font-size="24" font-weight="800" fill="#1A3A5C" letter-spacing="2.5">CORE SPARES</text>
+
+  <text x="101" y="49"
+        font-family="'Montserrat',Arial,sans-serif"
+        font-size="7.5" font-weight="400" fill="#1A3A5C" letter-spacing="6">S A R L</text>
+
+  <rect x="100" y="56" width="325" height="2.5" fill="#E87722"/>
+</svg>

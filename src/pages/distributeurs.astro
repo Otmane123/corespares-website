@@ -1,0 +1,178 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const avantages = [
+  {
+    titre: 'Tarifs préférentiels',
+    desc: 'Conditions commerciales dégressives en fonction du volume d\'achat annuel.',
+    icon: `<svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>`,
+  },
+  {
+    titre: 'Stock disponible',
+    desc: 'Accès prioritaire à notre stock de Casablanca — délais de livraison réduits.',
+    icon: `<svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>`,
+  },
+  {
+    titre: 'Support technique',
+    desc: 'Identification des références, fiches techniques et tableaux de cross-reference Donaldson.',
+    icon: `<svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M18.364 5.636l-3.536 3.536m0 5.656l3.536 3.536M9.172 9.172L5.636 5.636m3.536 9.192l-3.536 3.536M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-5 0a4 4 0 11-8 0 4 4 0 018 0z"/></svg>`,
+  },
+  {
+    titre: 'Authenticité garantie',
+    desc: 'Chaque filtre livré est une pièce d\'origine Donaldson — traçabilité certifiée.',
+    icon: `<svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>`,
+  },
+];
+---
+
+<BaseLayout
+  title="Devenir distributeur Donaldson – Programme partenaire | Core Spares Maroc"
+  description="Rejoignez le réseau de distributeurs Core Spares pour la revente de filtres Donaldson au Maroc. Tarifs préférentiels, support technique et stock disponible."
+>
+  <!-- Page header -->
+  <section class="bg-navy text-white py-14 border-t-4 border-brand-orange">
+    <div class="container-site">
+      <nav class="text-sm text-blue-300 mb-4" aria-label="Fil d'Ariane">
+        <a href="/" class="hover:text-white transition-colors">Accueil</a>
+        <span class="mx-2 text-blue-500">/</span>
+        <span class="text-white">Devenir partenaire</span>
+      </nav>
+      <h1 class="text-3xl md:text-4xl font-bold tracking-tight mb-3">
+        Programme distributeurs
+      </h1>
+      <p class="text-blue-200 max-w-2xl text-lg">
+        Rejoignez le réseau Core Spares et distribuez la gamme Donaldson avec les avantages d'un partenariat structuré.
+      </p>
+    </div>
+  </section>
+
+  <!-- Avantages -->
+  <section class="section-padding bg-white">
+    <div class="container-site">
+      <div class="max-w-2xl mx-auto text-center mb-12">
+        <h2 class="text-2xl md:text-3xl font-bold text-navy mb-4">
+          Pourquoi devenir partenaire Core Spares ?
+        </h2>
+        <p class="text-gray-mid">
+          Nous offrons aux distributeurs un accès privilégié à la gamme Donaldson avec un accompagnement commercial et technique.
+        </p>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+        {avantages.map(({ titre, desc, icon }) => (
+          <div class="card p-6 border-t-4 border-brand-orange">
+            <div class="w-12 h-12 rounded-lg bg-navy/10 flex items-center justify-center text-navy mb-4">
+              <Fragment set:html={icon} />
+            </div>
+            <h3 class="font-semibold text-navy mb-2">{titre}</h3>
+            <p class="text-sm text-gray-mid leading-relaxed">{desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact form -->
+  <section class="section-padding bg-gray-light">
+    <div class="container-site">
+      <div class="max-w-2xl mx-auto">
+        <h2 class="text-2xl font-bold text-navy mb-2 text-center">Soumettre une candidature</h2>
+        <p class="text-gray-mid text-center mb-8">
+          Remplissez ce formulaire — notre équipe commerciale vous contactera sous 48h.
+        </p>
+
+        <form
+          id="partner-form"
+          method="POST"
+          action="https://formspree.io/f/mvzddwqz"
+          class="bg-white rounded-xl shadow-sm border border-gray-200 p-8 space-y-5"
+          novalidate
+        >
+          <input type="text" name="_gotcha" class="hidden" tabindex="-1" autocomplete="off" />
+          <input type="hidden" name="_subject" value="Candidature distributeur – Core Spares" />
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <div>
+              <label for="p-societe" class="block text-sm font-medium text-navy mb-1">Société <span class="text-brand-orange">*</span></label>
+              <input type="text" id="p-societe" name="societe" required placeholder="Raison sociale" class="w-full border border-gray-300 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-orange focus:border-transparent" />
+            </div>
+            <div>
+              <label for="p-secteur" class="block text-sm font-medium text-navy mb-1">Secteur d'activité</label>
+              <input type="text" id="p-secteur" name="secteur" placeholder="Pièces de rechange, industrie…" class="w-full border border-gray-300 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-orange focus:border-transparent" />
+            </div>
+            <div>
+              <label for="p-nom" class="block text-sm font-medium text-navy mb-1">Nom & Prénom <span class="text-brand-orange">*</span></label>
+              <input type="text" id="p-nom" name="nom" required placeholder="Votre nom" class="w-full border border-gray-300 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-orange focus:border-transparent" />
+            </div>
+            <div>
+              <label for="p-telephone" class="block text-sm font-medium text-navy mb-1">Téléphone <span class="text-brand-orange">*</span></label>
+              <input type="tel" id="p-telephone" name="telephone" required placeholder="06 XX XX XX XX" class="w-full border border-gray-300 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-orange focus:border-transparent" />
+            </div>
+            <div class="sm:col-span-2">
+              <label for="p-email" class="block text-sm font-medium text-navy mb-1">Email professionnel <span class="text-brand-orange">*</span></label>
+              <input type="email" id="p-email" name="email" required placeholder="vous@societe.ma" class="w-full border border-gray-300 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-orange focus:border-transparent" />
+            </div>
+            <div class="sm:col-span-2">
+              <label for="p-message" class="block text-sm font-medium text-navy mb-1">Votre activité & zone géographique</label>
+              <textarea id="p-message" name="message" rows="3" placeholder="Décrivez brièvement votre activité et les zones que vous couvrez…" class="w-full border border-gray-300 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-orange focus:border-transparent resize-none"></textarea>
+            </div>
+            <div class="sm:col-span-2">
+              <label class="flex items-start gap-3 cursor-pointer">
+                <input type="checkbox" name="rgpd" required class="mt-0.5 w-4 h-4 accent-brand-orange shrink-0" />
+                <span class="text-xs text-gray-mid leading-relaxed">
+                  J'accepte que Core Spares SARL traite mes données pour répondre à ma candidature.
+                  <a href="/politique-confidentialite" class="text-navy underline hover:text-brand-orange">Politique de confidentialité.</a>
+                </span>
+              </label>
+            </div>
+          </div>
+
+          <button type="submit" id="partner-submit" class="btn-primary w-full justify-center text-base py-3.5">
+            Envoyer ma candidature
+          </button>
+
+          <div id="partner-success" class="hidden p-4 bg-green-50 border border-green-200 rounded-lg text-green-800 text-sm">
+            ✓ Candidature reçue. Notre équipe vous contactera sous 48 heures ouvrées.
+          </div>
+          <div id="partner-error" class="hidden p-4 bg-red-50 border border-red-200 rounded-lg text-red-800 text-sm">
+            Une erreur s'est produite. Veuillez réessayer ou nous écrire à <a href="mailto:contact@corespares.ma" class="font-semibold underline">contact@corespares.ma</a>.
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const form = document.getElementById('partner-form') as HTMLFormElement | null;
+  const btn = document.getElementById('partner-submit') as HTMLButtonElement | null;
+  const successEl = document.getElementById('partner-success');
+  const errorEl = document.getElementById('partner-error');
+
+  form?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (!btn || !form) return;
+    btn.disabled = true;
+    btn.textContent = 'Envoi en cours…';
+    successEl?.classList.add('hidden');
+    errorEl?.classList.add('hidden');
+
+    try {
+      const res = await fetch(form.action, {
+        method: 'POST',
+        body: new FormData(form),
+        headers: { Accept: 'application/json' },
+      });
+      if (res.ok) {
+        form.reset();
+        successEl?.classList.remove('hidden');
+        btn.textContent = 'Candidature envoyée ✓';
+      } else {
+        throw new Error('error');
+      }
+    } catch {
+      errorEl?.classList.remove('hidden');
+      btn.disabled = false;
+      btn.textContent = 'Envoyer ma candidature';
+    }
+  });
+</script>

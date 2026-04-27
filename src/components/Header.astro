@@ -1,0 +1,188 @@
+---
+import { useTranslations, getLocalePath } from '../i18n/utils';
+import type { Lang } from '../i18n/ui';
+
+interface Props {
+  lang?: Lang;
+}
+
+const { lang = 'fr' } = Astro.props;
+const t = useTranslations(lang);
+
+const base = lang === 'en' ? '/en' : '';
+
+const productsHref = lang === 'en' ? '/en/products' : '/produits';
+const navLinks = [
+  { href: `${base}/`,         label: t('nav.home') },
+  { href: productsHref,       label: t('nav.products') },
+  { href: `${base}/secteurs`, label: t('nav.sectors') },
+  { href: `${base}/a-propos`, label: t('nav.about') },
+  { href: `${base}/contact`,  label: t('nav.contact') },
+];
+
+const currentPath = Astro.url.pathname;
+
+// Language switcher URLs
+const frURL = getLocalePath(Astro.url, 'fr');
+const enURL = getLocalePath(Astro.url, 'en');
+---
+
+<header class="sticky top-0 z-50 bg-white border-b border-gray-200 shadow-sm">
+  <div class="container-site">
+    <div class="flex items-center justify-between py-2">
+
+      <!-- Logo -->
+      <a href={`${base}/`} class="flex items-center shrink-0" aria-label="Core Spares — Accueil">
+        <img
+          src="/images/logo/logo-main.png"
+          alt="Core Spares SARL — Distributeur Donaldson Maroc"
+          class="h-24 w-auto"
+          width="372"
+          height="84"
+        />
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden lg:flex items-center gap-1" aria-label="Navigation principale">
+        {navLinks.map(({ href, label }) => {
+          const isActive = (href === '/' || href === '/en/')
+            ? currentPath === href
+            : currentPath.startsWith(href);
+          return (
+            <a
+              href={href}
+              class:list={[
+                'px-4 py-2 rounded-md text-sm font-medium transition-colors duration-200',
+                isActive
+                  ? 'text-brand-orange bg-orange-50'
+                  : 'text-gray-body hover:text-navy hover:bg-gray-light',
+              ]}
+              aria-current={isActive ? 'page' : undefined}
+            >
+              {label}
+            </a>
+          );
+        })}
+      </nav>
+
+      <!-- CTA + Lang switcher + Mobile toggle -->
+      <div class="flex items-center gap-2">
+
+        <!-- Language switcher -->
+        <div class="hidden sm:flex items-center text-xs font-semibold border border-gray-200 rounded-md overflow-hidden">
+          <a
+            href={frURL}
+            class:list={[
+              'px-2.5 py-1.5 transition-colors duration-150',
+              lang === 'fr'
+                ? 'bg-navy text-white'
+                : 'text-gray-mid hover:text-navy hover:bg-gray-light',
+            ]}
+            aria-label="Version française"
+          >FR</a>
+          <span class="w-px h-4 bg-gray-200"></span>
+          <a
+            href={enURL}
+            class:list={[
+              'px-2.5 py-1.5 transition-colors duration-150',
+              lang === 'en'
+                ? 'bg-navy text-white'
+                : 'text-gray-mid hover:text-navy hover:bg-gray-light',
+            ]}
+            aria-label="English version"
+          >EN</a>
+        </div>
+
+        <a href={`${base}/devis`} class="hidden sm:inline-flex btn-primary text-sm py-2.5 px-5">
+          {t('nav.quote')}
+        </a>
+
+        <!-- Mobile hamburger -->
+        <button
+          id="mobile-menu-toggle"
+          type="button"
+          class="lg:hidden p-2 rounded-md text-navy hover:bg-gray-light transition-colors"
+          aria-controls="mobile-menu"
+          aria-expanded="false"
+          aria-label="Ouvrir le menu"
+        >
+          <svg id="icon-open" xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+          <svg id="icon-close" xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Mobile menu -->
+  <div
+    id="mobile-menu"
+    class="hidden lg:hidden border-t border-gray-200 bg-white"
+    role="navigation"
+    aria-label="Navigation mobile"
+  >
+    <div class="container-site py-4 flex flex-col gap-1">
+      {navLinks.map(({ href, label }) => {
+        const isActive = (href === '/' || href === '/en/')
+          ? currentPath === href
+          : currentPath.startsWith(href);
+        return (
+          <a
+            href={href}
+            class:list={[
+              'px-4 py-3 rounded-md text-sm font-medium transition-colors duration-200',
+              isActive
+                ? 'text-brand-orange bg-orange-50'
+                : 'text-gray-body hover:text-navy hover:bg-gray-light',
+            ]}
+          >
+            {label}
+          </a>
+        );
+      })}
+
+      <!-- Mobile lang switcher -->
+      <div class="flex items-center gap-2 px-4 py-3">
+        <a
+          href={frURL}
+          class:list={[
+            'text-sm font-semibold px-3 py-1 rounded',
+            lang === 'fr' ? 'bg-navy text-white' : 'text-gray-mid border border-gray-200',
+          ]}
+        >FR</a>
+        <a
+          href={enURL}
+          class:list={[
+            'text-sm font-semibold px-3 py-1 rounded',
+            lang === 'en' ? 'bg-navy text-white' : 'text-gray-mid border border-gray-200',
+          ]}
+        >EN</a>
+      </div>
+
+      <div class="mt-1 pt-3 border-t border-gray-200">
+        <a href={`${base}/devis`} class="btn-primary w-full justify-center text-sm">
+          {t('nav.quote')}
+        </a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<script>
+  const toggle = document.getElementById('mobile-menu-toggle');
+  const menu = document.getElementById('mobile-menu');
+  const iconOpen = document.getElementById('icon-open');
+  const iconClose = document.getElementById('icon-close');
+
+  toggle?.addEventListener('click', () => {
+    const isOpen = !menu?.classList.contains('hidden');
+    menu?.classList.toggle('hidden', isOpen);
+    toggle.setAttribute('aria-expanded', String(!isOpen));
+    iconOpen?.classList.toggle('hidden', !isOpen);
+    iconClose?.classList.toggle('hidden', isOpen);
+  });
+</script>

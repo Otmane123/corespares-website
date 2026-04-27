@@ -1,0 +1,92 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+const year = new Date().getFullYear();
+---
+
+<BaseLayout
+  title="Privacy Policy | Core Spares SARL – Morocco"
+  description="Privacy policy of Core Spares SARL. How we collect, use and protect your personal data in accordance with Moroccan law 09-08."
+  lang="en"
+>
+  <section class="bg-navy text-white py-14 border-t-4 border-brand-orange">
+    <div class="container-site">
+      <nav class="text-sm text-blue-300 mb-4" aria-label="Breadcrumb">
+        <a href="/en/" class="hover:text-white transition-colors">Home</a>
+        <span class="mx-2 text-blue-500">/</span>
+        <span class="text-white">Privacy Policy</span>
+      </nav>
+      <h1 class="text-3xl font-bold tracking-tight">Privacy Policy</h1>
+    </div>
+  </section>
+
+  <section class="section-padding bg-white">
+    <div class="container-site max-w-3xl prose prose-slate">
+
+      <h2>Data Controller</h2>
+      <p>
+        <strong>Core Spares SARL</strong> — Casablanca, Morocco<br />
+        Email: <a href="mailto:contact@corespares.ma">contact@corespares.ma</a><br />
+        Phone: <a href="tel:+212674830222">06 74 83 02 22</a>
+      </p>
+
+      <h2>Data Collected</h2>
+      <p>When you use our contact or quote forms, we collect the following data:</p>
+      <ul>
+        <li>Full name</li>
+        <li>Professional email address</li>
+        <li>Phone number</li>
+        <li>Company name and job title</li>
+        <li>Equipment information (brand, model, references)</li>
+        <li>Message content</li>
+      </ul>
+
+      <h2>Purpose of Processing</h2>
+      <p>Your data is collected solely to:</p>
+      <ul>
+        <li>Respond to your quote or contact requests</li>
+        <li>Identify the appropriate Donaldson filter references</li>
+        <li>Manage the commercial relationship with your company</li>
+      </ul>
+
+      <h2>Data Retention</h2>
+      <p>
+        Your data is retained for the time strictly necessary to process your request, and for a maximum of 3 years after the last contact, unless a longer retention period is required by law.
+      </p>
+
+      <h2>Data Sharing</h2>
+      <p>
+        Core Spares SARL does not sell, rent or share your personal data with third parties, except in the following cases:
+      </p>
+      <ul>
+        <li>Service providers strictly necessary for processing your request (e.g. email service)</li>
+        <li>Legal obligation</li>
+      </ul>
+
+      <h2>Your Rights</h2>
+      <p>
+        In accordance with Moroccan law 09-08 on the protection of personal data, you have the right to:
+      </p>
+      <ul>
+        <li>Access your personal data</li>
+        <li>Rectify inaccurate data</li>
+        <li>Request deletion of your data</li>
+        <li>Object to the processing of your data</li>
+      </ul>
+      <p>
+        To exercise these rights, contact us at: <a href="mailto:contact@corespares.ma">contact@corespares.ma</a>
+      </p>
+
+      <h2>Cookies</h2>
+      <p>
+        This site uses Google Analytics to measure audience in an anonymised manner (IP anonymisation enabled). You can disable this tracking by using a browser extension such as the Google Analytics opt-out add-on.
+      </p>
+
+      <h2>Security</h2>
+      <p>
+        Core Spares SARL implements appropriate technical and organisational measures to protect your personal data against any unauthorised access, alteration, disclosure or destruction.
+      </p>
+
+      <p class="text-sm text-gray-mid mt-8">Last updated: {year} — Core Spares SARL</p>
+    </div>
+  </section>
+</BaseLayout>

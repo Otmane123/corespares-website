@@ -1,0 +1,227 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const valeurs = [
+  {
+    title: 'Qualité sans compromis',
+    description: 'Chaque filtre livré est un produit Donaldson d\'origine équipementier. Nous ne distribuons pas de substituts — uniquement des pièces authentiques, homologuées constructeur.',
+    icon: `<svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"/></svg>`,
+  },
+  {
+    title: 'Réactivité opérationnelle',
+    description: 'Chaque demande de devis reçoit une réponse sous 24 heures ouvrées. Nous comprenons que l\'arrêt d\'une machine coûte bien plus qu\'un filtre.',
+    icon: `<svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>`,
+  },
+  {
+    title: 'Expertise technique',
+    description: 'Nous identifions la bonne référence Donaldson pour chaque machine et chaque marque — MAN, Scania, Volvo, Caterpillar, Komatsu, et bien d\'autres.',
+    icon: `<svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/></svg>`,
+  },
+  {
+    title: 'Partenariat à long terme',
+    description: 'Nous construisons des relations durables avec nos clients. La régularité de l\'approvisionnement et la fiabilité de la livraison sont au cœur de notre engagement.',
+    icon: `<svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>`,
+  },
+];
+---
+
+<BaseLayout
+  title="À propos de Core Spares | Distributeur Donaldson au Maroc — Casablanca"
+  description="Core Spares SARL, société marocaine fondée à Casablanca, distributeur officiel de filtres Donaldson au Maroc. RC 703021 — ICE 003775497000045. Qualité OEM, expertise filtration industrielle."
+>
+  <!-- ══ PAGE HEADER ═══════════════════════════════════════════════════ -->
+  <section class="bg-navy py-16 md:py-20">
+    <div class="container-site">
+      <div class="absolute top-0 left-0 right-0 h-1 bg-brand-orange hidden" aria-hidden="true"></div>
+      <p class="text-brand-orange font-semibold text-sm uppercase tracking-widest mb-4">
+        <a href="/" class="hover:underline text-brand-orange/70">Accueil</a>
+        &nbsp;/&nbsp; À propos
+      </p>
+      <h1 class="text-white text-4xl md:text-5xl font-bold leading-tight max-w-2xl">
+        À propos de Core Spares
+      </h1>
+      <p class="text-blue-200 text-lg mt-4 max-w-xl">
+        Une société marocaine sérieuse, légalement établie, au service de l'industrie nationale.
+      </p>
+    </div>
+  </section>
+
+  <!-- ══ COMPANY NARRATIVE ═════════════════════════════════════════════ -->
+  <section class="section-padding bg-white">
+    <div class="container-site">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-12">
+
+        <!-- Main narrative -->
+        <div class="lg:col-span-2">
+          <div class="rounded-xl overflow-hidden mb-8 border border-gray-200">
+            <img
+              src="/images/photos/about-warehouse.jpg"
+              alt="Core Spares warehouse - Casablanca"
+              class="w-full h-64 object-cover"
+              width="600"
+              height="400"
+              loading="lazy"
+            />
+          </div>
+          <div class="space-y-6 text-gray-body text-base leading-relaxed">
+          <p>
+            <strong class="text-navy">Core Spares SARL est une société marocaine spécialisée dans la distribution de solutions de filtration pour poids lourds et machines industrielles.</strong> Fondée et établie à Casablanca, nous opérons en tant que distributeur officiel de la marque Donaldson — l'un des leaders mondiaux de la filtration industrielle.
+          </p>
+          <p>
+            Notre activité répond à un besoin concret et récurrent de l'industrie marocaine : disposer d'un fournisseur local fiable, capable d'approvisionner des filtres d'origine équipementier (OEM) dans les délais qu'exige la continuité des opérations. Chaque arrêt de machine non planifié représente un coût direct pour nos clients — c'est pourquoi la rapidité et la fiabilité de notre service sont des priorités absolues.
+          </p>
+          <p>
+            Nous accompagnons les leaders marocains du BTP, des mines et carrières, du transport routier, de l'industrie et de la distribution. Notre portefeuille couvre les quatre grandes familles de filtration Donaldson : filtres à air, filtres à huile, filtres à carburant et filtres hydrauliques — pour des applications allant des poids lourds MAN, Scania, Volvo et Renault aux engins de chantier Caterpillar, Komatsu et Volvo CE.
+          </p>
+          <p>
+            Core Spares est une entreprise jeune à ambition nationale. Notre modèle est fondé sur la rigueur commerciale, la transparence et le respect des engagements — des valeurs que nos clients industriels ont le droit d'attendre de chaque fournisseur.
+          </p>
+        </div>
+
+        <!-- Legal identity card -->
+        <div class="lg:col-span-1">
+          <div class="bg-navy rounded-xl p-6 text-white sticky top-24">
+            <div class="flex items-center gap-3 mb-6 pb-6 border-b border-white/20">
+              <img
+                src="/images/logo/logo-icon.svg"
+                alt="Core Spares"
+                class="w-12 h-12 rounded-lg"
+              />
+              <div>
+                <p class="font-bold text-white text-sm leading-tight">Core Spares SARL</p>
+                <p class="text-blue-300 text-xs">Casablanca, Maroc</p>
+              </div>
+            </div>
+
+            <h2 class="text-white text-base font-bold mb-4 uppercase tracking-wide text-xs text-blue-300">
+              Identité légale
+            </h2>
+
+            <dl class="space-y-3">
+              {[
+                { label: 'Forme juridique', value: 'SARL — droit marocain' },
+                { label: 'RC', value: '703021' },
+                { label: 'ICE', value: '003775497000045' },
+                { label: 'IF', value: '68331538' },
+                { label: 'Siège social', value: 'Casablanca, Maroc' },
+              ].map(({ label, value }) => (
+                <div class="flex justify-between gap-3 text-sm">
+                  <dt class="text-blue-300 shrink-0">{label}</dt>
+                  <dd class="text-white font-medium text-right">{value}</dd>
+                </div>
+              ))}
+            </dl>
+
+            <div class="mt-6 pt-6 border-t border-white/20">
+              <a href="/contact" class="w-full btn-primary justify-center text-sm py-2.5">
+                Nous contacter
+              </a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ DONALDSON PARTNERSHIP ══════════════════════════════════════════ -->
+  <section class="section-padding section-bg-light">
+    <div class="container-site">
+      <div class="max-w-3xl mx-auto">
+        <div class="orange-accent mb-8">
+          <p class="text-brand-orange font-semibold text-sm uppercase tracking-widest mb-2">Partenariat officiel</p>
+          <h2 class="text-navy">Notre relation avec Donaldson</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-10">
+          <div class="space-y-4 text-gray-body leading-relaxed">
+            <p>
+              Core Spares opère en tant que <strong class="text-navy">partenaire distributeur Donaldson au Maroc</strong>. Ce statut nous donne accès au catalogue complet des filtres Donaldson et nous permet de garantir à nos clients l'authenticité et la qualité de chaque produit livré.
+            </p>
+            <p>
+              Donaldson Company, Inc. est un fabricant américain mondial fondé en 1915, présent dans plus de 44 pays. Ses filtres sont reconnus comme référence de qualité par les plus grands constructeurs de machines industrielles et de poids lourds.
+            </p>
+          </div>
+          <div class="space-y-4 text-gray-body leading-relaxed">
+            <p>
+              Pour nos clients, ce partenariat représente une garantie concrète : les filtres livrés par Core Spares sont des produits d'origine, fabriqués selon les spécifications exactes des constructeurs, avec les matériaux et tolérances homologués.
+            </p>
+            <p>
+              Il ne s'agit pas de substituts ou d'équivalents — il s'agit des filtres Donaldson authentiques, identiques à ceux installés en première monte sur vos machines.
+            </p>
+          </div>
+        </div>
+
+        <!-- Donaldson logo placeholder -->
+        <div class="flex items-center justify-center gap-6 p-8 bg-white rounded-xl border-2 border-brand-orange/20">
+          <div class="flex items-center justify-center w-16 h-16 bg-navy rounded-xl shrink-0">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-9 h-9 text-brand-orange" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+            </svg>
+          </div>
+          <div>
+            <p class="text-navy font-bold text-lg">Partenaire distributeur Donaldson</p>
+            <p class="text-gray-body text-sm mt-1">
+              Filtres d'origine équipementier (OEM) — qualité garantie usine Donaldson.
+            </p>
+            <!-- Note: logo Donaldson officiel sera ajouté après autorisation écrite -->
+          </div>
+        </div>
+
+        <!-- Team photo -->
+        <div class="rounded-xl overflow-hidden border border-gray-200">
+          <img
+            src="/images/photos/about-team.jpg"
+            alt="Core Spares team"
+            class="w-full h-64 object-cover"
+            width="500"
+            height="400"
+            loading="lazy"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ LEADERSHIP ═════════════════════════════════════════════════════ -->
+  <!-- ══ VALEURS / ENGAGEMENTS ══════════════════════════════════════════ -->
+  <section class="section-padding section-bg-light">
+    <div class="container-site">
+      <div class="mb-10 max-w-xl">
+        <p class="text-brand-orange font-semibold text-sm uppercase tracking-widest mb-3">Nos engagements</p>
+        <h2 class="text-navy">Ce sur quoi vous pouvez compter</h2>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        {valeurs.map((v) => (
+          <div class="bg-white rounded-xl p-6 border border-gray-200 flex flex-col gap-4">
+            <div class="flex items-center justify-center w-12 h-12 bg-navy/5 rounded-lg text-navy">
+              <Fragment set:html={v.icon} />
+            </div>
+            <h3 class="text-navy font-bold text-base">{v.title}</h3>
+            <p class="text-gray-body text-sm leading-relaxed">{v.description}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ CTA ════════════════════════════════════════════════════════════ -->
+  <section class="bg-navy py-14">
+    <div class="container-site text-center">
+      <h2 class="text-white text-2xl md:text-3xl font-bold mb-4">
+        Prêt à travailler avec Core Spares ?
+      </h2>
+      <p class="text-blue-200 text-base mb-8 max-w-xl mx-auto">
+        Envoyez-nous votre demande de devis ou contactez-nous directement — nous répondons sous 24h ouvrées.
+      </p>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center">
+        <a href="/devis" class="btn-primary px-8 py-4">Demander un devis</a>
+        <a href="/contact" class="inline-flex items-center gap-2 bg-transparent text-white border-2 border-white/40 px-8 py-4 rounded-lg font-semibold hover:border-white hover:bg-white/10 transition-all duration-200">
+          Nous contacter
+        </a>
+      </div>
+    </div>
+  </section>
+
+</BaseLayout>

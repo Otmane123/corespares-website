@@ -1,0 +1,127 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PNSearch from '../../../components/PNSearch.astro';
+
+const families = [
+  {
+    slug: 'filtration-air',
+    label: 'Filtration air',
+    description: "Filtres à air pour moteurs diesel, compresseurs et turbines. Protection maximale contre les poussières fines.",
+    icon: `<svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z"/><path stroke-linecap="round" stroke-linejoin="round" d="M6 2.5c1 .5 2 .5 3 0M10 2.5c1 .5 2 .5 3 0M14 2.5c1 .5 2 .5 3 0"/></svg>`,
+  },
+  {
+    slug: 'filtration-huile',
+    label: 'Filtration huile',
+    description: 'Protection du circuit de lubrification : moteurs, boîtes de vitesse, ponts — spin-on et cartouche.',
+    icon: `<svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 2.25c0 0-7.5 7.636-7.5 12a7.5 7.5 0 0015 0c0-4.364-7.5-12-7.5-12z"/><path stroke-linecap="round" stroke-linejoin="round" d="M9 16.5a3 3 0 004.5-2.6"/></svg>`,
+  },
+  {
+    slug: 'filtration-carburant',
+    label: 'Filtration carburant',
+    description: 'Séparateurs eau/carburant et filtres fins pour systèmes Common Rail haute pression.',
+    icon: `<svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="7" y="3" width="10" height="18" rx="2" stroke="currentColor"/><line x1="7" y1="12" x2="17" y2="12" stroke="currentColor" stroke-dasharray="2 1.5"/><path stroke-linecap="round" d="M10 7h4M10 17h4"/></svg>`,
+  },
+  {
+    slug: 'filtration-cabine',
+    label: 'Filtration cabine',
+    description: "Filtres d'habitacle pour la qualité de l'air en cabine : poussières, pollens, gaz et particules fines.",
+    icon: `<svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>`,
+  },
+  {
+    slug: 'filtration-hydraulique',
+    label: 'Filtration hydraulique',
+    description: 'Filtration haute pression et retour réservoir pour circuits hydrauliques industriels et engins.',
+    icon: `<svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M4 12h3m10 0h3M7 12a5 5 0 0010 0M7 12a5 5 0 0010 0M9 9l-.5-4H4m11 4 .5-4H20M9 15l-.5 4H4m11-4 .5 4H20"/></svg>`,
+  },
+];
+---
+
+<BaseLayout
+  title="Produits Donaldson – Familles de filtration | Core Spares Maroc"
+  description="Gamme complète Donaldson : filtration air, huile, carburant, cabine et hydraulique pour poids lourds et machines industrielles au Maroc."
+>
+  <!-- Page header -->
+  <section class="bg-navy text-white py-14 border-t-4 border-brand-orange">
+    <div class="container-site">
+      <nav class="text-sm text-blue-300 mb-4" aria-label="Fil d'Ariane">
+        <a href="/" class="hover:text-white transition-colors">Accueil</a>
+        <span class="mx-2 text-blue-500">/</span>
+        <a href="/produits" class="hover:text-white transition-colors">Produits</a>
+        <span class="mx-2 text-blue-500">/</span>
+        <span class="text-white">Donaldson</span>
+      </nav>
+      <div class="flex items-center gap-4">
+        <div class="w-12 h-12 rounded-xl bg-brand-orange/20 flex items-center justify-center shrink-0">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-7 h-7 text-brand-orange" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-3xl md:text-4xl font-bold tracking-tight">Donaldson</h1>
+          <p class="text-blue-300 text-sm mt-1">Distributeur officiel au Maroc</p>
+        </div>
+      </div>
+      <p class="text-blue-200 max-w-2xl text-lg mt-4">
+        5 familles de filtration — filtres certifiés d'origine OEM, conformes aux spécifications constructeur.
+      </p>
+    </div>
+  </section>
+
+  <!-- PN Search -->
+  <PNSearch lang="fr" />
+
+  <!-- Family grid -->
+  <section class="section-padding bg-white">
+    <div class="container-site">
+      <p class="text-brand-orange font-semibold text-sm uppercase tracking-widest mb-8">Familles de produits</p>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-6">
+        {families.map(({ slug, label, description, icon }) => (
+          <a
+            href={`/produits/donaldson/${slug}`}
+            class="group card p-6 flex flex-col hover:border-brand-orange transition-all duration-200"
+          >
+            <div class="w-14 h-14 rounded-xl bg-navy/10 flex items-center justify-center text-navy group-hover:bg-brand-orange group-hover:text-white transition-colors duration-200 mb-5">
+              <Fragment set:html={icon} />
+            </div>
+            <h2 class="text-base font-bold text-navy mb-2 group-hover:text-brand-orange transition-colors leading-snug">
+              {label}
+            </h2>
+            <p class="text-sm text-gray-mid leading-relaxed flex-1">{description}</p>
+            <span class="mt-4 inline-flex items-center gap-1 text-sm font-medium text-brand-orange">
+              Voir les types
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 transition-transform group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+            </span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Donaldson badge -->
+  <section class="bg-gray-light border-t border-gray-200 py-8">
+    <div class="container-site flex flex-wrap items-center gap-4">
+      <span class="inline-flex items-center gap-2 bg-navy text-white text-sm font-semibold px-4 py-2 rounded-full">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-brand-orange" viewBox="0 0 20 20" fill="currentColor">
+          <path fill-rule="evenodd" d="M6.267 3.455a3.066 3.066 0 001.745-.723 3.066 3.066 0 013.976 0 3.066 3.066 0 001.745.723 3.066 3.066 0 012.812 2.812c.051.643.304 1.254.723 1.745a3.066 3.066 0 010 3.976 3.066 3.066 0 00-.723 1.745 3.066 3.066 0 01-2.812 2.812 3.066 3.066 0 00-1.745.723 3.066 3.066 0 01-3.976 0 3.066 3.066 0 00-1.745-.723 3.066 3.066 0 01-2.812-2.812 3.066 3.066 0 00-.723-1.745 3.066 3.066 0 010-3.976 3.066 3.066 0 00.723-1.745 3.066 3.066 0 012.812-2.812zm7.44 5.252a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+        </svg>
+        Distributeur officiel Donaldson – Maroc
+      </span>
+      <p class="text-sm text-gray-body">
+        Tous nos filtres sont des pièces d'origine Donaldson Company, Inc. — conformes aux normes ISO 16890 et SAE.
+      </p>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="bg-brand-orange py-14">
+    <div class="container-site text-center">
+      <h2 class="text-2xl md:text-3xl font-bold text-white mb-4">Vous ne trouvez pas votre référence ?</h2>
+      <p class="text-orange-100 mb-8 max-w-xl mx-auto">
+        Notre équipe identifie la référence Donaldson adaptée à votre équipement.
+      </p>
+      <a href="/devis" class="inline-flex items-center gap-2 bg-white text-brand-orange px-8 py-3 rounded-lg font-bold hover:bg-orange-50 transition-colors">
+        Demander un devis
+      </a>
+    </div>
+  </section>
+</BaseLayout>

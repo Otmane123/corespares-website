@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- CORE SPARES SARL · Full Horizontal · Light (White + Orange on Navy) -->
+<svg width="620" height="140" viewBox="0 0 620 140" xmlns="http://www.w3.org/2000/svg">
+  <rect width="620" height="140" fill="#1A3A5C"/>
+
+  <!-- Shield — White -->
+  <polygon points="124.3,92.1 93.2,123.2 46.8,123.2 15.7,92.1 15.7,47.9 46.8,16.8 93.2,16.8 124.3,47.9"
+           fill="#FFFFFF"/>
+  <!-- Gear — Orange -->
+  <path d="M 62.6,51.9 L 66.2,41.9 L 73.8,41.9 L 77.4,51.9
+           L 87.1,47.2 L 93.0,53.1 L 88.2,62.8
+           L 98.2,66.4 L 98.2,73.6 L 88.2,77.2
+           L 93.0,86.9 L 87.1,92.8 L 77.4,88.1
+           L 73.8,98.1 L 66.2,98.1 L 62.6,88.1
+           L 52.9,92.8 L 47.0,86.9 L 51.8,77.2
+           L 41.8,73.6 L 41.8,66.4 L 51.8,62.8
+           L 47.0,53.1 L 52.9,47.2 Z"
+        fill="#E87722"/>
+  <!-- Gear hole — White -->
+  <circle cx="70" cy="70" r="9.5" fill="#FFFFFF"/>
+
+  <text x="155" y="56"
+        font-family="'Montserrat','Arial Black',Arial,sans-serif"
+        font-size="30" font-weight="800" fill="#FFFFFF" letter-spacing="2.5">CORE SPARES</text>
+
+  <text x="156" y="69"
+        font-family="'Montserrat',Arial,sans-serif"
+        font-size="8.5" font-weight="400" fill="#FFFFFF" letter-spacing="6.5">S A R L</text>
+
+  <rect x="155" y="76" width="405" height="2.5" fill="#E87722"/>
+
+  <text x="155" y="91"
+        font-family="'Montserrat',Arial,sans-serif"
+        font-size="9" font-weight="300" fill="#F5F5F5" letter-spacing="2">PERFORMANCE · FILTRATION · RELIABILITY</text>
+</svg>

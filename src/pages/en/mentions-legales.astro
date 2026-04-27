@@ -1,0 +1,71 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+const year = new Date().getFullYear();
+---
+
+<BaseLayout
+  title="Legal Notice | Core Spares SARL – Casablanca, Morocco"
+  description="Legal notice for Core Spares SARL, official Donaldson distributor in Morocco. RC 703021, ICE 003775497000045, IF 68331538."
+  lang="en"
+>
+  <section class="bg-navy text-white py-14 border-t-4 border-brand-orange">
+    <div class="container-site">
+      <nav class="text-sm text-blue-300 mb-4" aria-label="Breadcrumb">
+        <a href="/en/" class="hover:text-white transition-colors">Home</a>
+        <span class="mx-2 text-blue-500">/</span>
+        <span class="text-white">Legal Notice</span>
+      </nav>
+      <h1 class="text-3xl font-bold tracking-tight">Legal Notice</h1>
+    </div>
+  </section>
+
+  <section class="section-padding bg-white">
+    <div class="container-site max-w-3xl prose prose-slate">
+
+      <h2>Website Publisher</h2>
+      <p>
+        <strong>Core Spares SARL</strong><br />
+        Commercial Register: RC 703021<br />
+        Common Enterprise Identifier: ICE 003775497000045<br />
+        Tax Identifier: IF 68331538<br />
+        Registered office: Casablanca, Morocco<br />
+        Phone: <a href="tel:+212674830222">06 74 83 02 22</a><br />
+        Email: <a href="mailto:contact@corespares.ma">contact@corespares.ma</a>
+      </p>
+
+      <h2>Publication Director</h2>
+      <p>Otmane El Mouaatamid, Founder & Managing Director of Core Spares SARL.</p>
+
+      <h2>Hosting</h2>
+      <p>
+        This site is hosted by <strong>Vercel Inc.</strong>, 340 Pine Street, Suite 701, San Francisco, CA 94104, United States.
+        Website: <a href="https://vercel.com" target="_blank" rel="noopener noreferrer">vercel.com</a>
+      </p>
+
+      <h2>Intellectual Property</h2>
+      <p>
+        All content on this site (texts, images, logos, structure) is the exclusive property of Core Spares SARL or their respective owners. Any reproduction, even partial, is strictly prohibited without prior written authorisation.
+      </p>
+      <p>
+        The <strong>Donaldson®</strong> trademark and associated logos are the property of Donaldson Company, Inc. Their use on this site is made within the framework of the official distribution partnership between Core Spares SARL and Donaldson.
+      </p>
+
+      <h2>Limitation of Liability</h2>
+      <p>
+        Core Spares SARL strives to provide accurate and up-to-date information. However, the company cannot be held liable for errors or omissions, nor for the consequences of using the information on this site.
+      </p>
+
+      <h2>Hyperlinks</h2>
+      <p>
+        This site may contain links to third-party websites. Core Spares SARL has no control over these sites and accepts no responsibility for their content.
+      </p>
+
+      <h2>Applicable Law</h2>
+      <p>
+        This site and its content are governed by Moroccan law. Any dispute relating to the use of this site falls under the exclusive jurisdiction of the competent Moroccan courts.
+      </p>
+
+      <p class="text-sm text-gray-mid mt-8">&copy; {year} Core Spares SARL. All rights reserved.</p>
+    </div>
+  </section>
+</BaseLayout>

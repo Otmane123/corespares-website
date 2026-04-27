@@ -1,0 +1,351 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const secteurs = [
+  {
+    href: '/secteurs/btp',
+    full: 'Bâtiment & Travaux Publics',
+    description: 'Filtration pour pelleteuses, bulldozers, grues et équipements de chantier.',
+    image: '/images/photos/sector-btp.jpg',
+  },
+  {
+    href: '/secteurs/mines-carrieres',
+    full: 'Mines & Carrières',
+    description: 'Filtres haute performance pour engins d\'extraction et de transport minier.',
+    image: '/images/photos/sector-mines.jpg',
+  },
+  {
+    href: '/secteurs/transport',
+    full: 'Transport & Poids Lourds',
+    description: 'Filtres air, huile et carburant pour MAN, Scania, Volvo, Renault Trucks.',
+    image: '/images/photos/sector-transport.jpg',
+  },
+  {
+    href: '/secteurs/industrie',
+    full: 'Industrie',
+    description: 'Solutions de filtration pour compresseurs, groupes électrogènes et machines-outils.',
+    image: '/images/photos/sector-industry.jpg',
+  },
+  {
+    href: '/secteurs/distribution',
+    full: 'Distribution',
+    description: 'Approvisionnement en gros pour revendeurs et distributeurs régionaux.',
+    image: '/images/photos/sector-distribution.jpg',
+  },
+];
+
+const produits = [
+  {
+    href: '/produits/donaldson/filtration-air/filtres',
+    label: 'Filtres à air',
+    description: 'Filtration primaire et secondaire pour moteurs diesel et compresseurs. Protection maximale contre la poussière et les particules fines.',
+    image: '/images/photos/filter-air.jpg',
+  },
+  {
+    href: '/produits/donaldson/filtration-huile/filtres',
+    label: 'Filtres à huile',
+    description: 'Protection du moteur contre les impuretés et la contamination. Durée de vie prolongée pour tous types de moteurs.',
+    image: '/images/photos/filter-oil.jpg',
+  },
+  {
+    href: '/produits/donaldson/filtration-carburant/filtres',
+    label: 'Filtres à carburant',
+    description: 'Filtration du diesel et du gazole pour protéger les systèmes d\'injection haute pression.',
+    image: '/images/photos/filter-fuel.jpg',
+  },
+  {
+    href: '/produits/donaldson/filtration-cabine/filtres',
+    label: 'Filtres de cabine',
+    description: 'Qualité de l\'air en cabine pour poids lourds et engins industriels — protection contre la poussière, pollen, gaz et COV.',
+    image: '/images/photos/filter-cabin.jpg',
+  },
+  {
+    href: '/produits/donaldson/filtration-hydraulique/filtres',
+    label: 'Filtres hydrauliques',
+    description: 'Maintien de la propreté des circuits hydrauliques pour engins de chantier et machines industrielles.',
+    image: '/images/photos/filter-hydraulic.jpg',
+  },
+];
+
+const piliers = [
+  {
+    title: 'Qualité OEM garantie',
+    description: 'Filtres d\'origine équipementier Donaldson — qualité identique aux pièces de première monte, homologuées constructeur.',
+    icon: `<svg xmlns="http://www.w3.org/2000/svg" class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"/></svg>`,
+  },
+  {
+    title: 'Disponibilité & réactivité',
+    description: 'Stock disponible à Casablanca. Livraison rapide sur l\'ensemble du territoire marocain. Réponse à chaque devis sous 24h ouvrées.',
+    icon: `<svg xmlns="http://www.w3.org/2000/svg" class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>`,
+  },
+  {
+    title: 'Expertise technique',
+    description: 'Conseil spécialisé sur les références Donaldson adaptées à vos machines. Identification par marque, modèle et référence OEM.',
+    icon: `<svg xmlns="http://www.w3.org/2000/svg" class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>`,
+  },
+  {
+    title: 'Service national',
+    description: 'Nous accompagnons les leaders marocains du BTP, des mines, du transport et de l\'industrie à travers tout le Maroc.',
+    icon: `<svg xmlns="http://www.w3.org/2000/svg" class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>`,
+  },
+];
+
+const orgSchema = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "Core Spares SARL",
+  "legalName": "Core Spares SARL",
+  "url": "https://corespares.ma",
+  "logo": "https://corespares.ma/images/logo/logo-dark.svg",
+  "description": "Distributeur officiel de filtres Donaldson au Maroc — filtres air, huile, carburant et hydrauliques pour poids lourds et machines industrielles.",
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Casablanca",
+    "addressCountry": "MA"
+  },
+  "contactPoint": {
+    "@type": "ContactPoint",
+    "telephone": "+212-674-830-222",
+    "email": "contact@corespares.ma",
+    "contactType": "customer service",
+    "availableLanguage": "French"
+  },
+  "identifier": [
+    { "@type": "PropertyValue", "name": "RC",  "value": "703021" },
+    { "@type": "PropertyValue", "name": "ICE", "value": "003775497000045" },
+    { "@type": "PropertyValue", "name": "IF",  "value": "68331538" }
+  ],
+  "areaServed": { "@type": "Country", "name": "Morocco" }
+};
+---
+
+<BaseLayout
+  title="Filtres Donaldson Maroc | Core Spares — Distributeur Officiel Casablanca"
+  description="Core Spares SARL, distributeur officiel de filtres Donaldson au Maroc. Filtres air, huile, carburant et hydrauliques pour poids lourds et machines industrielles. Devis rapide, livraison nationale."
+>
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(orgSchema)} />
+
+  <!-- ══ HERO ══════════════════════════════════════════════════════════ -->
+  <section class="relative bg-navy overflow-hidden">
+    <img
+      src="/images/photos/hero-bg.jpg"
+      alt="Job site with heavy equipment"
+      class="absolute inset-0 w-full h-full object-cover"
+      width="1920"
+      height="1080"
+      loading="eager"
+    />
+    <div class="absolute inset-0 bg-black/60" aria-hidden="true"></div>
+    <div class="absolute inset-0 opacity-5" aria-hidden="true">
+      <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <pattern id="grid" width="60" height="60" patternUnits="userSpaceOnUse">
+            <path d="M 60 0 L 0 0 0 60" fill="none" stroke="white" stroke-width="1"/>
+          </pattern>
+        </defs>
+        <rect width="100%" height="100%" fill="url(#grid)"/>
+      </svg>
+    </div>
+    <div class="absolute top-0 left-0 right-0 h-1 bg-brand-orange" aria-hidden="true"></div>
+
+    <div class="container-site relative py-24 md:py-32 lg:py-36">
+      <div class="max-w-3xl">
+        <p class="inline-flex items-center gap-2 text-brand-orange font-semibold text-sm uppercase tracking-widest mb-6">
+          <span class="block w-8 h-px bg-brand-orange"></span>
+          Partenaire distributeur Donaldson au Maroc
+        </p>
+
+        <h1 class="text-white text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight mb-6">
+          Solutions de filtration<br/>
+          <span class="text-brand-orange">Donaldson</span> pour<br/>
+          l'industrie marocaine
+        </h1>
+
+        <p class="text-blue-200 text-lg md:text-xl leading-relaxed mb-10 max-w-2xl">
+          Filtres air, huile, carburant et hydrauliques — qualité OEM garantie usine Donaldson — pour poids lourds et machines industrielles. Casablanca, service national.
+        </p>
+
+        <div class="flex flex-col sm:flex-row gap-4">
+          <a href="/devis" class="btn-primary text-base px-8 py-4">
+            Demander un devis
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+          </a>
+          <a href="/produits" class="inline-flex items-center gap-2 bg-transparent text-white border-2 border-white/40 px-8 py-4 rounded-lg font-semibold hover:border-white hover:bg-white/10 transition-all duration-200">
+            Découvrir nos produits
+          </a>
+        </div>
+
+        <div class="mt-12 flex flex-wrap gap-x-8 gap-y-3">
+          {['Qualité OEM Donaldson', 'Réponse devis sous 24h', 'Livraison nationale Maroc', 'Société légalement enregistrée'].map(item => (
+            <div class="flex items-center gap-2 text-blue-200 text-sm">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-brand-orange shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+              {item}
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ DONALDSON BANNER ══════════════════════════════════════════════ -->
+  <section class="bg-gray-light border-y border-gray-200">
+    <div class="container-site py-8">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+        <div class="flex items-center gap-4">
+          <div class="flex items-center justify-center w-14 h-14 bg-navy rounded-lg shrink-0">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8 text-brand-orange" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+            </svg>
+          </div>
+          <div>
+            <p class="text-xs font-semibold text-gray-mid uppercase tracking-widest mb-0.5">Partenaire officiel</p>
+            <p class="text-navy font-bold text-xl leading-tight">Distributeur Donaldson au Maroc</p>
+            <p class="text-gray-body text-sm mt-0.5">Filtres d'origine équipementier (OEM) — qualité garantie usine Donaldson.</p>
+          </div>
+        </div>
+        <div class="flex flex-col sm:flex-row gap-3 shrink-0">
+          <a href="/a-propos" class="btn-secondary text-sm px-5 py-2.5">Notre partenariat</a>
+          <a href="/devis" class="btn-primary text-sm px-5 py-2.5">Demander un devis</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ SECTEURS ══════════════════════════════════════════════════════ -->
+  <section class="section-padding bg-white" id="secteurs">
+    <div class="container-site">
+      <div class="mb-12 max-w-2xl">
+        <p class="text-brand-orange font-semibold text-sm uppercase tracking-widest mb-3">Secteurs d'activité</p>
+        <h2 class="text-navy mb-4">Nous servons les leaders de l'industrie marocaine</h2>
+        <p class="text-gray-body text-lg leading-relaxed">
+          Core Spares sert des flottes nationales de poids lourds et des opérateurs industriels majeurs dans cinq secteurs clés.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+        {secteurs.map((s) => (
+          <a href={s.href} class="group card overflow-hidden p-0 flex flex-col gap-0 hover:border-brand-orange/30">
+            <div class="h-32 overflow-hidden bg-gray-light">
+              <img
+                src={s.image}
+                alt={s.full}
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-200"
+                width="300"
+                height="200"
+                loading="lazy"
+              />
+            </div>
+            <div class="p-6 flex flex-col gap-4 flex-1">
+              <div>
+                <h3 class="text-navy font-bold text-base mb-1 group-hover:text-brand-orange transition-colors duration-200">{s.full}</h3>
+                <p class="text-gray-body text-sm leading-relaxed">{s.description}</p>
+              </div>
+              <div class="mt-auto flex items-center gap-1 text-brand-orange text-sm font-semibold">
+                <span>Voir le secteur</span>
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 transition-transform group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+              </div>
+            </div>
+          </a>
+        ))}
+      </div>
+
+      <div class="mt-8 text-center">
+        <a href="/secteurs" class="btn-secondary text-sm">Voir tous les secteurs</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ PRODUITS ══════════════════════════════════════════════════════ -->
+  <section class="section-padding section-bg-light" id="produits">
+    <div class="container-site">
+      <div class="mb-12 max-w-2xl">
+        <p class="text-brand-orange font-semibold text-sm uppercase tracking-widest mb-3">Catalogue Donaldson</p>
+        <h2 class="text-navy mb-4">Nos familles de filtres</h2>
+        <p class="text-gray-body text-lg leading-relaxed">
+          Accès au catalogue complet Donaldson — filtres air, huile, carburant, cabine et hydrauliques pour tous types de machines et poids lourds.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-6">
+        {produits.map((p) => (
+          <a href={p.href} class="group bg-white rounded-lg border border-gray-200 overflow-hidden flex flex-col gap-0 hover:border-brand-orange hover:shadow-md transition-all duration-200">
+            <div class="h-40 overflow-hidden bg-gray-light">
+              <img
+                src={p.image}
+                alt={p.label}
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-200"
+                width="300"
+                height="200"
+                loading="lazy"
+              />
+            </div>
+            <div class="p-6 flex flex-col gap-5 flex-1">
+              <div class="flex-1">
+                <h3 class="text-navy font-bold text-lg mb-2 group-hover:text-brand-orange transition-colors duration-200">{p.label}</h3>
+                <p class="text-gray-body text-sm leading-relaxed">{p.description}</p>
+              </div>
+              <div class="pt-4 border-t border-gray-100 flex items-center justify-between">
+                <span class="text-xs text-gray-mid font-medium uppercase tracking-wide">Donaldson</span>
+                <span class="flex items-center gap-1 text-brand-orange text-sm font-semibold">
+                  Découvrir
+                  <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 transition-transform group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                </span>
+              </div>
+            </div>
+          </a>
+        ))}
+      </div>
+
+      <div class="mt-8 text-center">
+        <a href="/produits" class="btn-secondary text-sm">Voir tous les produits</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ POURQUOI CORE SPARES ══════════════════════════════════════════ -->
+  <section class="section-padding bg-white">
+    <div class="container-site">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+        <div>
+          <p class="text-brand-orange font-semibold text-sm uppercase tracking-widest mb-3">Pourquoi Core Spares</p>
+          <h2 class="text-navy mb-6">Un fournisseur de confiance pour vos opérations</h2>
+          <p class="text-gray-body text-lg leading-relaxed mb-8">
+            Core Spares SARL est une société marocaine spécialisée dans la distribution de solutions de filtration pour poids lourds et machines industrielles. Nous accompagnons les leaders marocains du BTP, des mines, du transport et de l'industrie.
+          </p>
+          <div class="flex flex-col sm:flex-row gap-3">
+            <a href="/a-propos" class="btn-secondary text-sm">En savoir plus</a>
+            <a href="/contact" class="btn-primary text-sm">Parler à un expert</a>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+          {piliers.map((p) => (
+            <div class="flex flex-col gap-3 p-5 rounded-lg bg-gray-light border-l-4 border-brand-orange">
+              <div class="text-brand-orange" set:html={p.icon} />
+              <h3 class="text-navy font-bold text-base">{p.title}</h3>
+              <p class="text-gray-body text-sm leading-relaxed">{p.description}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ QUOTE CTA BAND ════════════════════════════════════════════════ -->
+  <section class="bg-brand-orange">
+    <div class="container-site py-14">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-8">
+        <div class="text-white text-center md:text-left">
+          <h2 class="text-white text-2xl md:text-3xl font-bold mb-2">Demandez votre devis personnalisé</h2>
+          <p class="text-orange-100 text-base">Renseignez votre besoin, votre référence OEM ou votre marque de machine — nous répondons sous 24h ouvrées.</p>
+        </div>
+        <a href="/devis" class="shrink-0 inline-flex items-center gap-2 bg-white text-brand-orange font-bold px-8 py-4 rounded-lg hover:bg-gray-50 transition-colors duration-200 text-base whitespace-nowrap">
+          Demander un devis
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+
+</BaseLayout>

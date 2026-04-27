@@ -1,0 +1,87 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+const year = new Date().getFullYear();
+---
+
+<BaseLayout
+  title="Politique de confidentialité | Core Spares SARL – Maroc"
+  description="Politique de confidentialité et protection des données personnelles de Core Spares SARL, conformément à la loi 09-08 relative à la protection des personnes physiques à l'égard du traitement des données à caractère personnel."
+>
+  <section class="bg-navy text-white py-14 border-t-4 border-brand-orange">
+    <div class="container-site">
+      <nav class="text-sm text-blue-300 mb-4" aria-label="Fil d'Ariane">
+        <a href="/" class="hover:text-white transition-colors">Accueil</a>
+        <span class="mx-2 text-blue-500">/</span>
+        <span class="text-white">Politique de confidentialité</span>
+      </nav>
+      <h1 class="text-3xl font-bold tracking-tight">Politique de confidentialité</h1>
+    </div>
+  </section>
+
+  <section class="section-padding bg-white">
+    <div class="container-site max-w-3xl prose prose-slate">
+
+      <p class="lead">
+        Core Spares SARL s'engage à protéger la confidentialité et la sécurité de vos données personnelles, conformément à la <strong>loi 09-08</strong> relative à la protection des personnes physiques à l'égard du traitement des données à caractère personnel (Maroc).
+      </p>
+
+      <h2>1. Responsable du traitement</h2>
+      <p>
+        <strong>Core Spares SARL</strong><br />
+        RC 703021 — Casablanca, Maroc<br />
+        Email de contact : <a href="mailto:contact@corespares.ma">contact@corespares.ma</a>
+      </p>
+
+      <h2>2. Données collectées</h2>
+      <p>Nous collectons uniquement les données que vous nous communiquez volontairement via nos formulaires :</p>
+      <ul>
+        <li>Nom et prénom</li>
+        <li>Raison sociale et fonction</li>
+        <li>Adresse email professionnelle</li>
+        <li>Numéro de téléphone</li>
+        <li>Informations relatives à votre équipement (formulaire devis)</li>
+        <li>Message libre</li>
+      </ul>
+
+      <h2>3. Finalités du traitement</h2>
+      <p>Vos données sont collectées pour les finalités suivantes :</p>
+      <ul>
+        <li>Répondre à vos demandes de devis ou d'information</li>
+        <li>Traiter votre candidature au programme distributeurs</li>
+        <li>Améliorer nos services</li>
+      </ul>
+
+      <h2>4. Durée de conservation</h2>
+      <p>
+        Vos données sont conservées pour la durée nécessaire au traitement de votre demande, et au maximum 3 ans à compter du dernier contact, sauf obligation légale contraire.
+      </p>
+
+      <h2>5. Destinataires des données</h2>
+      <p>
+        Vos données ne sont jamais vendues ni cédées à des tiers. Elles peuvent être transmises à des prestataires techniques (hébergeur, service d'envoi d'emails) dans le strict cadre du service rendu, sous garantie de confidentialité.
+      </p>
+
+      <h2>6. Cookies et mesure d'audience</h2>
+      <p>
+        Ce site utilise Google Analytics 4 (GA4) pour mesurer l'audience de manière agrégée et anonymisée (<code>anonymize_ip: true</code>). Aucun cookie de tracking publicitaire n'est déposé. Vous pouvez désactiver ce suivi via les paramètres de votre navigateur ou l'extension <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener noreferrer">Google Analytics Opt-out</a>.
+      </p>
+
+      <h2>7. Vos droits</h2>
+      <p>
+        Conformément à la loi 09-08, vous disposez d'un droit d'accès, de rectification, d'opposition et de suppression de vos données personnelles. Pour exercer ces droits, contactez-nous à <a href="mailto:contact@corespares.ma">contact@corespares.ma</a> en précisant votre identité.
+      </p>
+
+      <h2>8. Sécurité</h2>
+      <p>
+        Nous mettons en œuvre des mesures techniques et organisationnelles appropriées pour protéger vos données contre tout accès non autorisé, perte ou altération.
+      </p>
+
+      <h2>9. Modifications</h2>
+      <p>
+        Cette politique peut être modifiée à tout moment. La version en vigueur est celle publiée sur cette page.
+      </p>
+
+      <p class="text-sm text-gray-mid mt-10">Dernière mise à jour : {year}</p>
+    </div>
+  </section>
+</BaseLayout>

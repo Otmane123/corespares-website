@@ -1,0 +1,91 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+
+const secteurs = [
+  {
+    slug: 'btp',
+    label: 'Construction',
+    desc: "Excavators, bulldozers, loaders, cranes — filtration in site conditions.",
+  },
+  {
+    slug: 'mines-carrieres',
+    label: 'Mining & Quarrying',
+    desc: "Drilling rigs, dump trucks, crushers — high protection against mineral dust.",
+  },
+  {
+    slug: 'transport',
+    label: 'Transport',
+    desc: "Heavy trucks, buses, light commercial vehicles — filtration compliance for national fleets.",
+  },
+  {
+    slug: 'industrie',
+    label: 'Industry',
+    desc: "Compressors, generators, stationary engines — process filtration.",
+  },
+  {
+    slug: 'distribution',
+    label: 'Distribution',
+    desc: "Wholesalers and resellers — partner programme with preferential conditions.",
+  },
+];
+---
+
+<BaseLayout
+  title="Industries Served – Industrial Filtration | Core Spares Morocco"
+  description="Core Spares provides Donaldson filtration solutions adapted to the construction, mining, transport, industry and distribution sectors in Morocco."
+  lang="en"
+>
+  <section class="bg-navy text-white py-14 border-t-4 border-brand-orange">
+    <div class="container-site">
+      <nav class="text-sm text-blue-300 mb-4" aria-label="Breadcrumb">
+        <a href="/en/" class="hover:text-white transition-colors">Home</a>
+        <span class="mx-2 text-blue-500">/</span>
+        <span class="text-white">Sectors</span>
+      </nav>
+      <h1 class="text-3xl md:text-4xl font-bold tracking-tight mb-3">
+        Our areas of expertise
+      </h1>
+      <p class="text-blue-200 max-w-2xl text-lg">
+        Donaldson filtration solutions adapted to the requirements of each industry in Morocco.
+      </p>
+    </div>
+  </section>
+
+  <section class="section-padding bg-gray-light">
+    <div class="container-site">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        {secteurs.map(({ slug, label, desc }) => (
+          <a
+            href={`/en/secteurs/${slug}`}
+            class="group card bg-white p-8 flex flex-col hover:border-brand-orange transition-all duration-200"
+          >
+            <h2 class="text-xl font-bold text-navy mb-3 group-hover:text-brand-orange transition-colors">
+              {label}
+            </h2>
+            <p class="text-gray-mid text-sm leading-relaxed flex-1">{desc}</p>
+            <span class="mt-6 inline-flex items-center gap-1 text-sm font-medium text-brand-orange">
+              Learn more
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+              </svg>
+            </span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-navy py-14">
+    <div class="container-site text-center">
+      <h2 class="text-2xl md:text-3xl font-bold text-white mb-4">
+        Your sector isn't listed?
+      </h2>
+      <p class="text-blue-200 mb-8 max-w-xl mx-auto">
+        Contact us — we identify the Donaldson filtration solution suited to your specific application.
+      </p>
+      <a href="/en/contact" class="btn-primary">
+        Contact us
+      </a>
+    </div>
+  </section>
+</BaseLayout>
